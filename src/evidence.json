@@ -1,0 +1,232 @@
+{
+  "M01": {
+    "name": "Origen habitual en venas profundas de piernas o pelvis",
+    "limit": "Hay otros lugares de origen.",
+    "sources": [
+      [
+        "MSD",
+        "https://www.msdmanuals.com/professional/pulmonary-disorders/pulmonary-embolism/pulmonary-embolism-pe"
+      ]
+    ],
+    "where": "Introducción y etiología"
+  },
+  "M02": {
+    "name": "VCI → AD → tricúspide → VD → válvula pulmonar → tronco → AP",
+    "limit": "Trayecto ilustrativo desde las extremidades inferiores por la vena cava inferior y la aurícula derecha.",
+    "sources": [
+      [
+        "ANAT",
+        "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy"
+      ],
+      [
+        "MSD",
+        "https://www.msdmanuals.com/professional/pulmonary-disorders/pulmonary-embolism/pulmonary-embolism-pe"
+      ]
+    ],
+    "where": "19.1 Right Atrium y Right Ventricle · MSD Introducción"
+  },
+  "M03": {
+    "name": "Obstrucción arterial y vasoconstricción contribuyen al aumento de RVP",
+    "limit": "El peso de cada mecanismo varía. Pueden intervenir la hipoxia y distintos mediadores.",
+    "sources": [
+      [
+        "ESC19",
+        "https://doi.org/10.1093/eurheartj/ehz405"
+      ]
+    ],
+    "where": "§3.3 párr. 1 y fig. 2"
+  },
+  "M04": {
+    "name": "Puede disminuir la complianza arterial pulmonar",
+    "limit": "La magnitud y el tiempo de respuesta varían.",
+    "sources": [
+      [
+        "ESC19",
+        "https://doi.org/10.1093/eurheartj/ehz405"
+      ],
+      [
+        "CHEST24",
+        "https://doi.org/10.1016/j.chest.2024.04.032"
+      ],
+      [
+        "Quintero-Martinez 2022",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9242029/"
+      ]
+    ],
+    "where": "§3.3 párr. 1 · pasaje RV afterload"
+  },
+  "M05": {
+    "name": "RVP y rigidez arterial contribuyen a elevar la poscarga del VD",
+    "limit": "La poscarga incluye un componente pulsátil. La presión arterial pulmonar no equivale a la resistencia vascular pulmonar ni a la poscarga.",
+    "sources": [
+      [
+        "ESC19",
+        "https://doi.org/10.1093/eurheartj/ehz405"
+      ],
+      [
+        "CHEST24",
+        "https://doi.org/10.1016/j.chest.2024.04.032"
+      ],
+      [
+        "VD25",
+        "https://doi.org/10.1093/eurheartj/ehaf215"
+      ],
+      [
+        "Quintero-Martinez 2022",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9242029/"
+      ]
+    ],
+    "where": "§3.3 · pasaje RV afterload · RV physiology párr. de acoplamiento"
+  },
+  "M06": {
+    "name": "Respuesta inotrópica y cronotrópica y vasoconstricción sistémica pueden sostener transitoriamente la circulación",
+    "limit": "La compensación es variable y puede coexistir con dilatación precoz.",
+    "sources": [
+      [
+        "ESC19",
+        "https://doi.org/10.1093/eurheartj/ehz405"
+      ],
+      [
+        "VD25",
+        "https://doi.org/10.1093/eurheartj/ehaf215"
+      ]
+    ],
+    "where": "§3.3 párr. 2 y fig. 2 · RV physiology, aumento de contractilidad"
+  },
+  "M07": {
+    "name": "Puede aparecer dilatación y disfunción aguda del VD cuando se supera su reserva",
+    "limit": "La reserva previa modifica la respuesta. La dilatación no siempre progresa a shock.",
+    "sources": [
+      [
+        "ESC19",
+        "https://doi.org/10.1093/eurheartj/ehz405"
+      ],
+      [
+        "VD25",
+        "https://doi.org/10.1093/eurheartj/ehaf215"
+      ]
+    ],
+    "where": "§3.3 y fig. 2 · apartado de mecanismos de fallo agudo del VD"
+  },
+  "M08": {
+    "name": "Sobrecarga y dilatación elevan la tensión parietal y la demanda miocárdica de oxígeno",
+    "limit": "La tensión parietal no se mide en esta representación.",
+    "sources": [
+      [
+        "ESC19",
+        "https://doi.org/10.1093/eurheartj/ehz405"
+      ],
+      [
+        "VD25",
+        "https://doi.org/10.1093/eurheartj/ehaf215"
+      ]
+    ],
+    "where": "§3.3 párr. 2 y fig. 2 · esquema fisiopatológico de fallo agudo"
+  },
+  "M09": {
+    "name": "El septo puede desplazarse hacia el VI y limitar su llenado",
+    "limit": "La posición depende de la carga y de la fase cardíaca. Los cortes se comparan en diástole temprana.",
+    "sources": [
+      [
+        "ESC19",
+        "https://doi.org/10.1093/eurheartj/ehz405"
+      ],
+      [
+        "VD25",
+        "https://doi.org/10.1093/eurheartj/ehaf215"
+      ],
+      [
+        "Jardin 1987",
+        "https://pubmed.ncbi.nlm.nih.gov/3680787/"
+      ]
+    ],
+    "where": "§3.3 párr. sobre asincronía · revisión, interdependencia ventricular"
+  },
+  "M10": {
+    "name": "Cuando cae la eyección derecha, caen el flujo pulmonar y la precarga del VI",
+    "limit": "Pueden coexistir la menor llegada de sangre al VI y la restricción septal.",
+    "sources": [
+      [
+        "ESC19",
+        "https://doi.org/10.1093/eurheartj/ehz405"
+      ],
+      [
+        "VD25",
+        "https://doi.org/10.1093/eurheartj/ehaf215"
+      ],
+      [
+        "Jardin 1987",
+        "https://pubmed.ncbi.nlm.nih.gov/3680787/"
+      ]
+    ],
+    "where": "Fig. 2 · Abstract y esquema de disfunción del VD"
+  },
+  "M11": {
+    "name": "La reducción del llenado del VI puede disminuir el gasto y la presión sistémica",
+    "limit": "Puede haber hipoperfusión con presión arterial conservada.",
+    "sources": [
+      [
+        "ESC19",
+        "https://doi.org/10.1093/eurheartj/ehz405"
+      ],
+      [
+        "VD25",
+        "https://doi.org/10.1093/eurheartj/ehaf215"
+      ],
+      [
+        "Jardin 1987",
+        "https://pubmed.ncbi.nlm.nih.gov/3680787/"
+      ]
+    ],
+    "where": "§3.3 y fig. 2 · Abstract y esquema"
+  },
+  "M12": {
+    "name": "La hipotensión puede reducir la perfusión coronaria del VD y agravar su disfunción",
+    "limit": "También influye el aumento de la demanda miocárdica de oxígeno.",
+    "sources": [
+      [
+        "ESC19",
+        "https://doi.org/10.1093/eurheartj/ehz405"
+      ],
+      [
+        "VD25",
+        "https://doi.org/10.1093/eurheartj/ehaf215"
+      ]
+    ],
+    "where": "§3.3 párr. sobre desequilibrio aporte-demanda y fig. 2 · revisión, mecanismo de isquemia"
+  },
+  "M13": {
+    "name": "En casos graves el bucle de deterioro puede culminar en shock obstructivo",
+    "limit": "El shock implica hipoperfusión. El tamaño del émbolo no basta para identificarlo.",
+    "sources": [
+      [
+        "ESC19",
+        "https://doi.org/10.1093/eurheartj/ehz405"
+      ],
+      [
+        "VD25",
+        "https://doi.org/10.1093/eurheartj/ehaf215"
+      ]
+    ],
+    "where": "§3.3 fig. 2 y tabla 4 para contexto · esquema de fallo agudo"
+  },
+  "M14": {
+    "name": "La carga anatómica no determina por sí sola la gravedad clínica",
+    "limit": "El simulador no clasifica el riesgo ni aplica categorías de guías clínicas.",
+    "sources": [
+      [
+        "ESC19",
+        "https://doi.org/10.1093/eurheartj/ehz405"
+      ],
+      [
+        "VD25",
+        "https://doi.org/10.1093/eurheartj/ehaf215"
+      ],
+      [
+        "Radiology 2012",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3447174/"
+      ]
+    ],
+    "where": "ESC §3.3 y §5.1 · Fisiología del VD · Radiology 2012, resultados"
+  }
+}

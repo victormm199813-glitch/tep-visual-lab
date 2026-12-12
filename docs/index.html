@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEP Visual Simulator · Embolia pulmonar en 3D</title>
+<meta name="description" content="Explora cómo responde el corazón derecho a una embolia pulmonar. Compara la reserva del ventrículo derecho y el llenado izquierdo en un modelo 3D educativo.">
+<meta name="theme-color" content="#071421"><meta property="og:title" content="¿Cómo afecta una embolia pulmonar al corazón?"><meta property="og:description" content="Simulador educativo en 3D. Explora cuatro escenarios y compara la respuesta del ventrículo derecho."><meta property="og:image" content="https://victormm199813-glitch.github.io/tep-visual-lab/portada.jpg"><meta property="og:type" content="website">
+<link rel="icon" href="./icon.svg">  <script type="module" crossorigin src="./assets/index-CpjawNq8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CUYi7k74.css">
+</head>
+<body><main>
+<header><div class="brand"><img src="./icon.svg" width="32" height="32" alt="">TEP <span>Visual Simulator</span></div><div class="links"><a href="#fuentes">Fuentes</a><a href="#metodo">Método</a></div></header>
+<div class="intro"><div><h1>Embolia pulmonar</h1><p>¿Cómo responde el corazón derecho cuando aumenta la poscarga?</p></div><button id="guide">▶ &nbsp; Recorrido guiado</button></div>
+<nav id="steps" aria-label="Escenarios"></nav>
+<div class="grid">
+<section class="viewer" aria-label="Anatomía interactiva">
+<div class="bar"><div class="seg" id="views"><button id="whole">Corazón</button><button id="slice">Eje corto</button></div><button id="compare">Comparar reservas</button></div>
+<div id="stage"><div class="view" id="active"></div><div class="view" id="other" hidden></div></div>
+<div id="camera" class="bar"><span id="hint">Arrastra para girar</span><div class="tools"><button id="left" aria-label="Girar a la izquierda">↶</button><button id="right" aria-label="Girar a la derecha">↷</button><button id="minus" aria-label="Alejar">−</button><button id="plus" aria-label="Acercar">+</button><button id="home">Centrar</button></div></div>
+<div class="bar" id="layers"><label><input id="heart" type="checkbox" checked>Corazón</label><label><input id="vessels" type="checkbox" checked>Vasos</label><label><input id="flow" type="checkbox" checked>Flujo</label><button id="pause">Pausar</button></div>
+<p class="small" id="orientation"></p>
+</section>
+<aside>
+<div class="bar"><strong id="mode">Exploración libre</strong><button id="reset">↺ &nbsp; Reiniciar</button></div>
+<fieldset><legend>Poscarga del VD</legend><div class="seg" id="load"></div></fieldset>
+<fieldset><legend>Reserva contráctil del VD</legend><div class="seg" id="reserve"></div></fieldset>
+<div aria-live="polite" aria-atomic="true" class="explain"><h2 id="heading"></h2><p id="copy"></p><p id="note"></p></div>
+<div id="transport" class="bar"><button id="back">← Anterior</button><span id="count"></span><button id="next">Siguiente →</button></div>
+</aside></div>
+<p class="notice">Simulador educativo de fisiopatología. Representación simplificada, no validada para predicción clínica ni decisiones asistenciales.</p>
+<section class="effects"><h2>Respuesta hemodinámica</h2><p id="meaning"></p><table><thead id="thead"></thead><tbody id="results"></tbody></table>
+<p class="small">VD · Ventrículo derecho &nbsp; / &nbsp; VI · Ventrículo izquierdo &nbsp; / &nbsp; AP · Arteria pulmonar</p></section>
+<section class="science"><h2 id="fuentes">Mecanismos y fuentes</h2><p>Referencias del escenario seleccionado. Cambia de escenario para explorar otros mecanismos.</p><div id="refs"></div>
+<details id="metodo"><summary>Metodología y límites</summary>
+<p>Los controles seleccionan ejemplos fisiológicos predefinidos. La poscarga es la carga contra la que eyecta el VD e incluye componentes resistivos y pulsátiles. La reserva representa su capacidad para aumentar la contracción. No se estiman valores individuales ni se asignan categorías clínicas.</p>
+<p>En los escenarios de embolia mantenemos el mismo émbolo ilustrativo para separar la carga anatómica de la resistencia y la presión arterial pulmonar. Estas magnitudes son distintas. La gravedad depende también de la respuesta del corazón y de la perfusión. Solo el último paso guiado o la selección explícita de shock muestran esa posibilidad.</p>
+<p>Las vistas externas y los cortes proceden de anatomía sintética. El detalle arterial está ampliado y separado del corazón. Los puntos representan sentido y flujo relativo, sin escala ni cálculo del caudal. Los cambios de forma enlazan dos ejemplos en diástole temprana. El movimiento de la superficie es ilustrativo y no representa una medición.</p>
+<p>Usa las flechas izquierda y derecha para cambiar de escenario y los botones de cámara para girar o ampliar. Puedes detener el movimiento o activar la preferencia de movimiento reducido del dispositivo.</p></details>
+<details><summary>Autoría y créditos</summary><p>Víctor Manuel Martínez Castilla · TEP Visual Lab. Diseño docente y supervisión médica. Desarrollo y producción de anatomía sintética en Blender con asistencia de IA. Visualización con <a href="./THREE-LICENSE.txt">Three.js</a>. Sin datos de pacientes.</p></details></section>
+
+</main></body></html>
