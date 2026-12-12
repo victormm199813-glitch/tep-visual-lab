@@ -1,7 +1,7 @@
 import type {View,create} from './engine'
 import type {describe,Reserve} from './model'
 type Response=ReturnType<typeof describe>
-export interface Settings extends Omit<View,'impaired'> {flow:boolean; paused:boolean; compare:boolean}
+export interface Settings extends Omit<View,'impaired'|'intermediate'> {flow:boolean; paused:boolean; compare:boolean}
 const detail=`<svg viewBox="0 0 174 44" aria-hidden="true">
  <path d="M4 13 H100 Q115 13 130 6 L168 1 M4 31 H100 Q115 31 130 38 L168 43 M168 15 L135 19 Q119 22 135 25 L168 29" fill="none" stroke="#88adc7" stroke-width="3"/>
  <path d="M4 14 H100 Q115 14 130 7 L168 2 V14 L135 18 Q119 22 135 26 L168 30 V42 L130 37 Q115 30 100 30 H4" fill="#365772"/>
@@ -15,7 +15,7 @@ export class Panel {
  private branches=document.createElement('div')
  private tag=document.createElement('div')
  private markers=document.createElement('div')
- private images=['S04','S05','BASE','S06'].map(f=>{const im=new Image();im.src='./'+f+'.webp';im.alt='';im.className='anatomy';return im})
+ private images=['S04','S05','BASE','S06','medio'].map(f=>{const im=new Image();im.src='./'+f+'.webp';im.alt='';im.className='anatomy';return im})
  private beats=['S04','S05'].map(f=>{
   const atlas=new Image()
   atlas.src='./'+f+'-ciclo.webp'
@@ -80,34 +80,35 @@ export class Panel {
   if(this.view&&!this.canvas.hidden)this.draw?.(this.view,this.progress)
  }
  update(settings:Settings,data:Response,reserve:Reserve){
-  const {impaired,burden,crisis}=data
+  const {impaired,burden,crisis,intermediate}=data
+  const enlarged=impaired||intermediate
   const {yaw,pitch,zoom,heart,vessels,slice,paused,compare,flow}=settings
   const rotated=!!(yaw||pitch)
   const interactive=this.status==='ready'&&(rotated||(!slice&&heart!==vessels))
-  this.view={...settings,impaired}
+  this.view={...settings,impaired,intermediate}
   this.canvas.hidden=!interactive
   this.host.classList.toggle('still',paused)
   this.host.setAttribute('aria-label',[
    'Reserva '+reserve,slice?'Corte ventricular':'Vista anterior del corazón',
-   impaired?'VD dilatado y menor llenado izquierdo':'Geometría de referencia',
+   impaired?'VD dilatado y menor llenado izquierdo':intermediate?'VD dilatado con flujo mantenido':'Geometría de referencia',
    burden?'Émbolo en rama pulmonar':'Rama permeable','Flujo '+data.values[2].toLowerCase()
   ].join('. '))
   const cine=!interactive&&heart&&!slice&&this.beats.every(b=>b.atlas.naturalWidth>0)
   this.images.forEach((im,i)=>{
    im.hidden=cine||interactive||!heart||slice!==(i>=2)
-   im.style.opacity=String(+(i%2===+impaired))
+   im.style.opacity=String(+(i===(slice?(intermediate?4:2+Number(impaired)):Number(enlarged))))
    im.style.transform='scale('+zoom+')'
   })
   this.beats.forEach(({canvas},i)=>{
    canvas.hidden=!cine
-   canvas.style.opacity=String(+(i===+impaired))
+   canvas.style.opacity=String(+(i===+enlarged))
    canvas.style.transform='scale('+zoom+')'
   })
   this.paint()
   this.tag.hidden=!compare
-  this.tag.textContent='Reserva '+reserve
+  this.tag.textContent='Reserva previa '+reserve+(crisis?' · Shock':'')
   this.markers.hidden=!heart||rotated||zoom!==1||!slice
-  this.markers.innerHTML='<b style="left:25%;top:43%">VD</b><b style="left:66%;top:57%">VI</b><b style="left:'+(impaired?49:38)+'%;top:51%">Septo</b>'
+  this.markers.innerHTML='<b style="left:25%;top:43%">VD</b><b style="left:66%;top:57%">VI</b><b style="left:'+(impaired?49:intermediate?44:38)+'%;top:51%">Septo</b>'
   this.branches.hidden=!vessels
   const label=this.branches.querySelector('span')!
   label.className=burden?'clot':''
@@ -117,7 +118,7 @@ export class Panel {
    path.style.display=flow&&(!burden||!path.classList.contains('upper'))?'':'none'
    path.style.animationDuration=crisis?'7s':impaired?'4s':'2s'
   }
-  const target=+impaired
+  const target=intermediate?.47:+impaired
   cancelAnimationFrame(this.frame)
   if(paused||!interactive||slice)this.progress=target
   const tick=()=>{

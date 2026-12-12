@@ -5,18 +5,19 @@ export const labels = ['Resistencia vascular pulmonar','Tensión de la pared del
 export const loads:Load[]=['basal','moderada','elevada']
 export const reserves:Reserve[]=['conservada','reducida']
 export function opposite(input:Input):Input {
- return {...input,reserve:input.reserve==='conservada'?'reducida':'conservada',shock:false}
+ return {...input,reserve:input.reserve==='conservada'?'reducida':'conservada'}
 }
 // Curated examples, never a clinical classifier. Shock is explicitly selected.
 export function describe({load,reserve,shock}:Input){
  const burden=load!=='basal', high=load==='elevada', low=reserve==='reducida'
- const impaired=burden&&low
- const crisis=impaired&&high&&shock
+ const crisis=high&&shock
+ const impaired=crisis||(burden&&low)
+ const intermediate=high&&!impaired
  const response:'shock'|'failure'|'adapted'|'reserve'|'baseline'=crisis?'shock':impaired?'failure':burden?'adapted':low?'reserve':'baseline'
  const values=[
   !burden?'Basal':high?'Más alta':'Aumentada',
   !burden?'Basal':impaired?'Más alta':'Aumentada',
   ...Array(3).fill(crisis?'Muy reducido':impaired?'Reducido':'Conservado')
  ] as string[]
- return {response,values,burden,impaired,crisis}
+ return {response,values,burden,impaired,crisis,intermediate}
 }

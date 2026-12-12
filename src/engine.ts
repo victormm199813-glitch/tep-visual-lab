@@ -18,18 +18,18 @@ async function model(file:string, slice:boolean){
  return scene
 }
 let sources:Promise<T.Group[]>|undefined
-export interface View {yaw:number; pitch:number; zoom:number; slice:boolean; heart:boolean; vessels:boolean; impaired:boolean}
+export interface View {yaw:number; pitch:number; zoom:number; slice:boolean; heart:boolean; vessels:boolean; impaired:boolean; intermediate:boolean}
 export async function create(canvas:HTMLCanvasElement){
  const context=canvas.getContext('webgl2',{alpha:true,antialias:true})
  if(!context)throw Error('WebGL no disponible')
- sources??=Promise.all([model('corazon',false),model('corte0',true),model('corte1',true)])
- const [full,normal,loaded]=(await sources).map(item=>item.clone())
+ sources??=Promise.all([model('corazon',false),model('corte0',true),model('corte1',true),model('medio',true)])
+ const [full,normal,loaded,mid]=(await sources).map(item=>item.clone())
  const renderer=new T.WebGLRenderer({canvas,context,alpha:true,antialias:true})
  renderer.setPixelRatio(Math.min(2,devicePixelRatio))
  const scene=new T.Scene(), camera=new T.OrthographicCamera(-1,1,1,-1,.1,60),pivot=new T.Group()
  camera.position.z=15
  scene.add(pivot,new T.HemisphereLight(0xffe6d3,0x697895,1.1))
- pivot.add(full,normal,loaded)
+ pivot.add(full,normal,loaded,mid)
  function light(color:number,power:number,x:number,y:number,z:number){
   const sun=new T.DirectionalLight(color,power)
   sun.position.set(x,y,z);scene.add(sun)
@@ -63,7 +63,8 @@ export async function create(canvas:HTMLCanvasElement){
   camera.updateProjectionMatrix()
   pivot.rotation.set(v.pitch,v.yaw,0,'YXZ')
   full.visible=!v.slice
-  normal.visible=v.slice&&v.heart&&!v.impaired
+  normal.visible=v.slice&&v.heart&&!v.impaired&&!v.intermediate
+  mid.visible=v.slice&&v.heart&&v.intermediate
   loaded.visible=v.slice&&v.heart&&v.impaired
   for(const part of full.children)part.visible=part.name.startsWith('Grandes')?v.vessels:v.heart
   full.traverse(o=>{if(o instanceof T.Mesh&&o.morphTargetInfluences)o.morphTargetInfluences[0]=progress})

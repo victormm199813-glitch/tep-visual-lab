@@ -69,6 +69,16 @@ try:
     click('right');snap('cut3d');click('home')
    click('compare')
    click('step3');assert 'perfusión' in page.inner_text('#heading')
+   click('compare')
+   assert page.locator('.tag').all_text_contents()==['Reserva previa reducida · Shock','Reserva previa conservada · Shock']
+   assert page.locator('#results tr').last.inner_text().count('Muy reducido')==2
+   assert page.locator('.view[aria-label*="VD dilatado"]').count()==2
+   click('conservada');assert pressed('step3')
+   snap('shock',True)
+   click('elevada');assert not pressed('step3')
+   assert 'flujo mantenido' in page.inner_text('#heading')
+   assert page.locator('#active img[src="./medio.webp"]').evaluate("i=>i.style.opacity==='1' && i.naturalWidth>0")
+   click('compare')
    for load in ('basal','moderada','elevada')*2:
     click(load)
     for reserve in ('conservada','reducida'):
@@ -101,3 +111,4 @@ try:
 finally:
  if s:
   sp.run(['taskkill','/PID',str(s.pid),'/T','/F'],capture_output=True)
+

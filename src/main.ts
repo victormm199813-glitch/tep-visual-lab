@@ -34,7 +34,7 @@ function draw(){
  check('vessels').checked=view.vessels
  check('flow').checked=view.flow
  check('flow').disabled=!view.vessels
- el('orientation').textContent=(view.slice?'Eje corto · Diástole temprana. Al centrar, el VD queda a la izquierda de la imagen.':'Vista inicial anterior · El lado derecho del paciente queda a tu izquierda.')+(view.vessels?' Arriba, detalle ampliado de una rama pulmonar.':'')
+ el('orientation').textContent=(view.slice?'Eje corto · Diástole temprana. Al centrar, el VD queda a la izquierda de la imagen.':'Vista inicial anterior · El lado derecho del paciente queda a tu izquierda.')+(view.vessels?' Arriba, detalle ampliado de una rama pulmonar.':'') 
  for(const id of ['compare','slice','pause'])press(id,id==='compare'?view.compare:id==='slice'?view.slice:view.paused)
  press('whole',!view.slice)
  btn('pause').textContent=view.paused?'Reanudar':'Pausar'
@@ -42,6 +42,7 @@ function draw(){
 function references(response:string){
  let ids=response==='baseline'||response==='reserve'?[1,2]:response==='adapted'?[1,2,3,4,5,6]:[3,4,5,7,8,9,10,11]
  if(response==='shock')ids.push(12,13)
+ if(response==='adapted')ids.push(7,8,9)
  if(view.compare&&input.load!=='basal')ids.push(6,7,8,9,10,11)
  el('refs').innerHTML=[...new Set([...ids,14])].sort((a,b)=>a-b).map(i=>{
   const id='M'+String(i).padStart(2,'0')
@@ -52,22 +53,24 @@ function references(response:string){
 function update(){
  clearTimeout(timer)
  const data=describe(input),alt=opposite(input),second=describe(alt)
- const [title,copy,note]=texts[data.response]
+ const [title,copy,note]=data.intermediate
+  ? ['Dilatación con flujo mantenido','Con poscarga elevada, el VD puede dilatarse aunque todavía mantenga el flujo. En este ejemplo el tabique se desplaza menos que en la disfunción derecha.','Una buena reserva previa puede facilitar la compensación, pero también puede agotarse.']
+  : texts[data.response]
  const compare=view.compare
  el('mode').textContent=guided?'Recorrido guiado':'Exploración libre'
  btn('guide').textContent=guided?'Salir del recorrido':'▶  Recorrido guiado'
  press('guide',guided)
  el('heading').textContent=guided?guide[step][0]:title
  el('copy').textContent=guided?guide[step][1]+' '+(step===0?'':copy):copy
- el('note').textContent=guided?(step===0?'El recorrido muestra una evolución posible. Puedes pausarlo y avanzar paso a paso.':step===3?'La carga anatómica por sí sola no determina la gravedad.':note):compare?(data.burden?'Misma poscarga y mismo émbolo. En el ejemplo con menor reserva, el VD se dilata y el VI se llena menos.':'En reposo las dos respuestas se parecen. Elige poscarga moderada para ver la diferencia.'):note
- presets.forEach((v,i)=>press('step'+i,input.load===v.load&&input.reserve===v.reserve&&input.shock===v.shock))
+ el('note').textContent=guided?(step===0?'El recorrido muestra una evolución posible. Puedes pausarlo y avanzar paso a paso.':step===3?'La carga anatómica por sí sola no determina la gravedad.':note):compare?(data.crisis?'Ambos ejemplos muestran shock obstructivo y dilatación del VD. La sobrecarga ha superado la reserva previa en ambos casos. El grado de dilatación puede variar.':data.burden?'A igual poscarga, en este ejemplo el VD se dilata más y el VI se llena menos cuando la reserva previa es menor.':'En reposo las dos respuestas se parecen. Elige poscarga moderada para ver la diferencia.'):note
+ presets.forEach((v,i)=>press('step'+i,input.load===v.load&&(input.reserve===v.reserve||input.shock)&&input.shock===v.shock))
  loads.forEach(s=>press(s,s===input.load))
  reserves.forEach(s=>press(s,s===input.reserve))
  el('count').textContent=step+1+' / 4'
  btn('back').disabled=step===0
  btn('next').disabled=step===3
  el('meaning').textContent='Ejemplos cualitativos. El tamaño del émbolo no determina por sí solo la resistencia, la presión pulmonar ni la gravedad.'
- el('thead').innerHTML='<tr><th>Variable</th><th>Reserva '+input.reserve+'</th>'+(compare?'<th>Reserva '+alt.reserve+'</th>':'')+'</tr>'
+ el('thead').innerHTML='<tr><th>Variable</th><th>Reserva previa '+input.reserve+'</th>'+(compare?'<th>Reserva previa '+alt.reserve+'</th>':'')+'</tr>'
  el('results').innerHTML=labels.map((s,i)=>'<tr><td>'+s+'</td><td>'+data.values[i]+'</td>'+(compare?'<td>'+second.values[i]+'</td>':'')+'</tr>').join('')
  references(data.response)
  draw()
@@ -76,13 +79,14 @@ function update(){
 function go(i:number){
  step=i
  input={...presets[i]}
+ if(i===3)view.heart=true
  if(guided)Object.assign(view,home,{slice:i>=2,heart:true})
  update()
 }
 function choose(next:Partial<Input>){
  guided=false
- input={...input,...next,shock:false}
- step=!describe(input).burden?0:describe(input).impaired?2:1
+ input={...input,...next,shock:input.shock&&next.reserve!==undefined}
+ step=input.shock?3:!describe(input).burden?0:describe(input).impaired?2:1
  update()
 }
 function button(parent:string,id:string,name:string,fn:()=>void){
