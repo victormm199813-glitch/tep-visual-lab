@@ -43,18 +43,22 @@ export async function create(canvas:HTMLCanvasElement){
   group.traverse(o=>{
    if(!(o instanceof T.Mesh))return
    const geom=o.geometry=o.geometry.clone()
+   const beat=geom.getAttribute('position').clone()
    const p=geom.getAttribute('position').clone()
    for(let i=0;i<p.count;i++){
     const x=p.getX(i), y=p.getY(i)
     const w=T.MathUtils.smoothstep(-x,-.15,1.9)*T.MathUtils.smoothstep(-y,-.6,.6)
     p.setX(i,x-.36*w)
+    // Reuse the apex and wall contraction from the Blender exterior.
+    const f=.102*T.MathUtils.clamp((1.6-y)/1.9,0,1)
+    beat.setXYZ(i,x-f*(x-.16+.16*y),y+f*(.67-y)*.77,beat.getZ(i)*(1-f))
    }
-   geom.morphAttributes.position=[p]
+   geom.morphAttributes.position=[p,beat]
    o.updateMorphTargets()
   })
  }
  let width=0
- return function draw(v:View,progress:number){
+ return function draw(v:View,progress:number,frame:number){
   const size=canvas.parentElement!.clientWidth
   if(!size)return
   if(width!==size){renderer.setSize(size,size,false);width=size}
@@ -67,7 +71,10 @@ export async function create(canvas:HTMLCanvasElement){
   mid.visible=v.slice&&v.heart&&v.intermediate
   loaded.visible=v.slice&&v.heart&&v.impaired
   for(const part of full.children)part.visible=part.name.startsWith('Grandes')?v.vessels:v.heart
-  full.traverse(o=>{if(o instanceof T.Mesh&&o.morphTargetInfluences)o.morphTargetInfluences[0]=progress})
+  full.traverse(o=>{if(o instanceof T.Mesh&&o.morphTargetInfluences){
+   o.morphTargetInfluences[0]=progress
+   o.morphTargetInfluences[1]=(.5-.5*Math.cos(frame*Math.PI/9))**1.65*(1-.38*progress)
+  }})
   renderer.render(scene,camera)
  }
 }

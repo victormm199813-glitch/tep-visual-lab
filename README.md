@@ -1,8 +1,10 @@
 # TEP Visual Simulator
 
-[Explorar la versión web](https://victormm199813-glitch.github.io/tep-visual-lab/) · TEP Visual Lab · 0.9.1
+[Explorar la versión web](https://victormm199813-glitch.github.io/tep-visual-lab/) · TEP Visual Lab · 0.9.2
 
 Simulador educativo de fisiopatología. Representación simplificada, no validada para predicción clínica ni decisiones asistenciales.
+
+El panel de pulso sincroniza la onda arterial ilustrativa con el latido exterior. Compara frecuencia, presión sistémica y gasto frente al basal. La velocidad y la amplitud carecen de escala clínica. El eje corto permanece fijo en diástole temprana para comparar el septo (M06, M09–M13).
 
 ## Para una sesión clínica
 
@@ -60,4 +62,5 @@ Víctor Manuel Martínez Castilla · TEP Visual Lab. Proyecto docente con asiste
 - Anatomía sintética propia. Exterior, coronarias, grandes vasos y ciclos derivados de las escenas S04 y S05 de TEP Visual Lab 0.5. Cortes GLB de la versión 0.3 y renders BASE y S06 de 0.5. Conversión, simplificación de mallas y materiales por vértice para navegador en 0.9.1. Portada gráfica propia de 0.8. No se incluyen vídeos de terceros, material de pacientes, voces ni fuentes tipográficas.
 - Three.js y GLTFLoader, licencia MIT en [THREE-LICENSE.txt](public/THREE-LICENSE.txt). Vite y TypeScript son herramientas de construcción con licencias MIT y Apache 2.0, respectivamente. Versiones y dependencias en el archivo de bloqueo.
 - La bibliografía pertenece a sus autores. Solo se enlazan las fuentes. No se otorga una licencia adicional sobre el código o la anatomía propios.
+
 

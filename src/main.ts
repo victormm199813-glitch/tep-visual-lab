@@ -1,3 +1,4 @@
+import {Pulse,cycle} from './pulse'
 import {describe,opposite,loads,reserves,labels,type Input} from './model'
 import {texts,presets,scenes,guide} from './scenes'
 import evidence from './evidence.json'
@@ -17,6 +18,23 @@ const drag=(x:number,y:number)=>{
 }
 const active=new Panel(el('active'),draw,drag)
 const other=new Panel(el('other'),draw,drag)
+const pulses=[new Pulse(el('firstTrace')),new Pulse(el('secondTrace'))]
+let time=0,previous=0,period=1050
+function paint(){
+ const frame=Math.floor((time%1)*18)
+ active.beat(frame)
+ pulses[0].tick(time)
+ if(view.compare){other.beat(frame);pulses[1].tick(time)}
+}
+function animate(now:number){
+ if(previous&&!view.paused&&!document.hidden){
+  time+=(now-previous)/period
+  paint()
+ }
+ previous=now
+ requestAnimationFrame(animate)
+}
+requestAnimationFrame(animate)
 function draw(){
  const ready=active.status==='ready'&&(!view.compare||other.status==='ready')
  const flat=active.status==='flat'||(view.compare&&other.status==='flat')
@@ -41,6 +59,7 @@ function draw(){
 }
 function references(response:string){
  let ids=response==='baseline'||response==='reserve'?[1,2]:response==='adapted'?[1,2,3,4,5,6]:[3,4,5,7,8,9,10,11]
+ if(input.load!=='basal')ids.push(6,11)
  if(response==='shock')ids.push(12,13)
  if(response==='adapted')ids.push(7,8,9)
  if(view.compare&&input.load!=='basal')ids.push(6,7,8,9,10,11)
@@ -73,7 +92,15 @@ function update(){
  el('thead').innerHTML='<tr><th>Variable</th><th>Reserva previa '+input.reserve+'</th>'+(compare?'<th>Reserva previa '+alt.reserve+'</th>':'')+'</tr>'
  el('results').innerHTML=labels.map((s,i)=>'<tr><td>'+s+'</td><td>'+data.values[i]+'</td>'+(compare?'<td>'+second.values[i]+'</td>':'')+'</tr>').join('')
  references(data.response)
+ period=cycle(data)
+ previous=0
+ time=0
+ el('secondTrace').hidden=!compare
+ pulses[0].set(data,input.reserve,compare)
+ if(compare)pulses[1].set(second,alt.reserve,true)
+ el('takeaway').textContent=data.crisis?'En este ejemplo, el corazón late más rápido y bombea mucho menos por minuto.':!data.burden?'El pulso y el gasto están en su nivel de referencia.':compare?'A igual frecuencia, el gasto puede ser distinto según la respuesta del VD.':data.impaired?'El corazón se acelera, pero el gasto cae aunque se mantenga la presión.':'El corazón se acelera y consigue mantener el gasto en este ejemplo.'
  draw()
+ paint()
  if(guided&&!view.paused&&step<3)timer=window.setTimeout(()=>go(step+1),10500)
 }
 function go(i:number){
@@ -104,7 +131,7 @@ btn('guide').onclick=()=>{
  else update()
 }
 btn('compare').onclick=()=>{guided=false;view.compare=!view.compare;update()}
-btn('pause').onclick=()=>{view.paused=!view.paused;update()}
+btn('pause').onclick=()=>{const frozen=time;view.paused=!view.paused;update();time=frozen;paint()}
 btn('reset').onclick=()=>{guided=false;view=initial();go(0)}
 for(const id of ['slice','whole'])btn(id).onclick=()=>{Object.assign(view,home,{slice:id==='slice',heart:true});draw()}
 for(const id of ['heart','vessels','flow'] as const)check(id).onchange=()=>{

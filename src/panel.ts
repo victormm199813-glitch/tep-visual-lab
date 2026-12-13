@@ -59,14 +59,15 @@ export class Panel {
    if(this.status==='flat')return
    this.draw=draw;this.status='ready';ready()
   }).catch(fallback)
-  // Frames are genuine Cycles renders. Keep both sides in the same cardiac phase.
-  setInterval(()=>{
-   if(this.host.hidden||this.host.classList.contains('still')||document.hidden)return
-   const frame=Math.floor(performance.now()/56)%18
-   this.current=frame
-   this.paint()
-  },56)
   new ResizeObserver(()=>this.render()).observe(this.win)
+ }
+ beat(frame:number){
+  if(this.host.hidden)return
+  this.host.dataset.frame=String(frame)
+  if(frame===this.current)return
+  this.current=frame
+  if(!this.canvas.hidden&&!this.view?.slice)this.render()
+  else this.paint()
  }
  private paint(){
   const f=this.current
@@ -77,7 +78,7 @@ export class Panel {
   }
  }
  private render(){
-  if(this.view&&!this.canvas.hidden)this.draw?.(this.view,this.progress)
+  if(this.view&&!this.canvas.hidden)this.draw?.(this.view,this.progress,this.current)
  }
  update(settings:Settings,data:Response,reserve:Reserve){
   const {impaired,burden,crisis,intermediate}=data

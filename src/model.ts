@@ -19,5 +19,8 @@ export function describe({load,reserve,shock}:Input){
   !burden?'Basal':impaired?'Más alta':'Aumentada',
   ...Array(3).fill(crisis?'Muy reducido':impaired?'Reducido':'Conservado')
  ] as string[]
- return {response,values,burden,impaired,crisis,intermediate}
+ // M06, M11–M13. Selected responses, not diagnostic criteria.
+ const rate=!burden?'basal':crisis||high?'rápida':'acelerada'
+ const pressure=crisis?'baja':'mantenida'
+ return {rate,pressure,response,values,burden,impaired,crisis,intermediate}
 }

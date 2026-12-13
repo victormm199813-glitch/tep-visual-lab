@@ -29,3 +29,17 @@ test('Puede haber dilatación compensada antes del shock',()=>{
  assert.ok(d.intermediate && !d.impaired && !d.crisis)
  assert.equal(d.values[2],'Conservado')
 })
+
+test('M06 y M11. Frecuencia, presión sistémica y gasto se distinguen',()=>{
+ const [base,comp,fail,shock]=presets.map(describe)
+ assert.deepEqual([base.rate,comp.rate,fail.rate,shock.rate],['basal','acelerada','rápida','rápida'])
+ assert.equal(comp.values[4],'Conservado')
+ assert.equal(fail.pressure,'mantenida')
+ assert.equal(fail.values[4],'Reducido')
+ assert.equal(shock.pressure,'baja')
+ for(const p of presets){
+  const a=describe(p),b=describe(opposite(p))
+  assert.equal(a.rate,b.rate)
+  assert.equal(a.crisis,b.crisis)
+ }
+})

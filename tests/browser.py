@@ -37,6 +37,37 @@ try:
    def click(key):page.click('#'+key)
    def pressed(key):return page.get_attribute('#'+key,'aria-pressed')=='true'
    snap('',True)
+   def read():
+    return page.evaluate('''()=>[active.dataset.frame,other.dataset.frame,document.querySelector('#firstTrace circle').getAttribute('cx'),document.querySelector('#secondTrace circle').getAttribute('cx')]''')
+   def cadence(key):
+    click(key)
+    page.wait_for_timeout(120)
+    page.evaluate('''()=>{window.framesSeen=[];window.watch=new MutationObserver(()=>framesSeen.push(+active.dataset.frame));watch.observe(active,{attributes:true,attributeFilter:['data-frame']})}''')
+    page.wait_for_timeout(2300)
+    frames=page.evaluate('()=>{watch.disconnect();return framesSeen}')
+    return sum((b-a)%18 for a,b in zip(frames,frames[1:]))
+   if flat:
+    a=read();page.wait_for_timeout(250);assert a==read()
+   if mode=='desktop':
+    speeds=[cadence(k) for k in ['step0','step1','step3']]
+    print('Frames',speeds,flush=True)
+    metrics['frames']=speeds
+    assert speeds[0]<speeds[1]<speeds[2]
+   for i,expected in enumerate(['Basal','Conservado','Menor','Muy bajo']):
+    click('step'+str(i))
+    assert expected in page.inner_text('#firstTrace')
+    assert page.locator('#firstTrace').get_attribute('data-response')==['baseline','adapted','failure','shock'][i]
+    if mode in ['mobile','desktop']:
+     page.evaluate('document.querySelector("#steps").scrollIntoView()')
+     snap('pulse'+str(i))
+   click('compare')
+   assert page.locator('#traces [data-response="shock"]').count()==2
+   assert 'Muy bajo' in page.inner_text('#secondTrace')
+   page.wait_for_timeout(200)
+   a,twin,c,d=read();assert a==twin and c==d
+   if not flat:click('pause')
+   a=read();page.wait_for_timeout(300);assert a==read()
+   click('reset')
    assert pressed('pause')==flat
    assert page.locator('#results tr').count()==5
    def frame():
@@ -59,7 +90,7 @@ try:
      page.mouse.move(rect['x']+155,rect['y']+200)
      page.mouse.down();page.mouse.move(rect['x']+245,rect['y']+190,steps=6);page.mouse.up()
      assert page.is_visible('#active .gl')
-     metrics=page.evaluate("""async()=>{let a=performance.now();for(let i=0;i<36;i++){document.getElementById('right').click();await new Promise(requestAnimationFrame)}return {fps:Math.round(36000/(performance.now()-a))}}""")
+     metrics.update(page.evaluate("""async()=>{let a=performance.now();for(let i=0;i<36;i++){document.getElementById('right').click();await new Promise(requestAnimationFrame)}return {fps:Math.round(36000/(performance.now()-a))}}"""))
     click('home');assert not page.is_visible('#active .gl')
    click('slice');click('step2');click('compare')
    assert 'inicialmente' in page.inner_text('#copy')
@@ -111,4 +142,5 @@ try:
 finally:
  if s:
   sp.run(['taskkill','/PID',str(s.pid),'/T','/F'],capture_output=True)
+
 

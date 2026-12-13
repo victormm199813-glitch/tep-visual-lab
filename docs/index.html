@@ -3,8 +3,8 @@
 <title>TEP Visual Simulator · Embolia pulmonar en 3D</title>
 <meta name="description" content="Explora cómo responde el corazón derecho a una embolia pulmonar. Compara la reserva del ventrículo derecho y el llenado izquierdo en un modelo 3D educativo.">
 <meta name="theme-color" content="#071421"><meta property="og:title" content="¿Cómo afecta una embolia pulmonar al corazón?"><meta property="og:description" content="Simulador educativo en 3D. Explora cuatro escenarios y compara la respuesta del ventrículo derecho."><meta property="og:image" content="https://victormm199813-glitch.github.io/tep-visual-lab/portada.jpg"><meta property="og:type" content="website">
-<link rel="icon" href="./icon.svg">  <script type="module" crossorigin src="./assets/index-D3QImiP9.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CUYi7k74.css">
+<link rel="icon" href="./icon.svg">  <script type="module" crossorigin src="./assets/index-D1kALSXv.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DzY0sfqi.css">
 </head>
 <body><main>
 <header><div class="brand"><img src="./icon.svg" width="32" height="32" alt="">TEP <span>Visual Simulator</span></div><div class="links"><a href="#fuentes">Fuentes</a><a href="#metodo">Método</a></div></header>
@@ -14,7 +14,10 @@
 <section class="viewer" aria-label="Anatomía interactiva">
 <div class="bar"><div class="seg" id="views"><button id="whole">Corazón</button><button id="slice">Eje corto</button></div><button id="compare">Comparar reservas</button></div>
 <div id="stage"><div class="view" id="active"></div><div class="view" id="other" hidden></div></div>
-<div id="camera" class="bar"><span id="hint">Arrastra para girar</span><div class="tools"><button id="left" aria-label="Girar a la izquierda">↶</button><button id="right" aria-label="Girar a la derecha">↷</button><button id="minus" aria-label="Alejar">−</button><button id="plus" aria-label="Acercar">+</button><button id="home">Centrar</button></div></div>
+<section id="pulse" aria-label="Cambios frente al basal">
+<div id="traces"><div id="firstTrace"></div><div id="secondTrace" hidden></div></div>
+<p id="takeaway" aria-live="polite"></p></section>
+<div id="camera"  class="bar"><span id="hint">Arrastra para girar</span><div class="tools"><button id="left" aria-label="Girar a la izquierda">↶</button><button id="right" aria-label="Girar a la derecha">↷</button><button id="minus" aria-label="Alejar">−</button><button id="plus" aria-label="Acercar">+</button><button id="home">Centrar</button></div></div>
 <div class="bar" id="layers"><label><input id="heart" type="checkbox" checked>Corazón</label><label><input id="vessels" type="checkbox" checked>Vasos</label><label><input id="flow" type="checkbox" checked>Flujo</label><button id="pause">Pausar</button></div>
 <p class="small" id="orientation"></p>
 </section>
@@ -30,6 +33,7 @@
 <p class="small">VD · Ventrículo derecho &nbsp; / &nbsp; VI · Ventrículo izquierdo &nbsp; / &nbsp; AP · Arteria pulmonar</p></section>
 <section class="science"><h2 id="fuentes">Mecanismos y fuentes</h2><p>Referencias del escenario seleccionado. Cambia de escenario para explorar otros mecanismos.</p><div id="refs"></div>
 <details id="metodo"><summary>Metodología y límites</summary>
+<p>La presión arterial (PA) sistémica y el gasto se comparan con el basal. La onda ilustra el pulso arterial sistémico sin escala, cifras ni valor diagnóstico. La velocidad y amplitud son ejemplos gráficos. En el TEP puede faltar la taquicardia y puede haber hipoperfusión con presión conservada. El corte se mantiene en la misma fase para comparar el septo. En el exterior, el latido muestra la frecuencia, sin medir el volumen expulsado.</p>
 <p>Los controles seleccionan ejemplos fisiológicos predefinidos. La poscarga es la carga contra la que eyecta el VD e incluye componentes resistivos y pulsátiles. La reserva representa su capacidad para aumentar la contracción. No se estiman valores individuales ni se asignan categorías clínicas.</p>
 <p>En los escenarios de embolia mantenemos el mismo émbolo ilustrativo para separar la carga anatómica de la resistencia y la presión arterial pulmonar. Estas magnitudes son distintas. La gravedad depende también de la respuesta del corazón y de la perfusión. Solo el último paso guiado o la selección explícita de shock muestran esa posibilidad.</p>
 <p>Las vistas externas y los cortes proceden de anatomía sintética. El detalle arterial está ampliado y separado del corazón. Los puntos representan sentido y flujo relativo, sin escala ni cálculo del caudal. El eje corto muestra tres geometrías en diástole temprana. El exterior agrupa la dilatación en una sola animación. Al comparar en shock se muestra el mismo ejemplo de fallo derecho con dos reservas previas diferentes. Para salir del shock elige la poscarga o cambia de escenario. El movimiento de la superficie es ilustrativo y no representa una medición.</p>
